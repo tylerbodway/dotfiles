@@ -125,11 +125,23 @@
         ],
         "disabled": false,
       },
+      "flipper": {
+        "type": "remote",
+        "url": "https://www.flippercloud.io/mcp",
+        "oauth": false,
+        "headers": {
+          "Authorization": "Bearer {file:~/.local/share/opencode/secrets/flipper-mcp}",
+        },
+        "disabled": true,
+        "pool": true,
+      },
       "raycast": {
         "type": "remote",
         "url": "http://127.0.0.1:8267/mcp",
         "oauth": false,
-        "headers": { "Authorization": "Bearer {file:~/.local/share/raycast/mcp-token}" },
+        "headers": {
+          "Authorization": "Bearer {file:~/.local/share/opencode/secrets/raycast-mcp}",
+        },
         "disabled": true,
         "pool": true,
       },

@@ -85,6 +85,17 @@
     - agents/skills/external.yml
 
 - shell:
+    - command: >-
+        mkdir -p ~/.local/share/opencode/secrets &&
+        op read --account planningcenter.1password.com 'op://Employee/Flipper Cloud/api keys/mcp' -o ~/.local/share/opencode/secrets/flipper-mcp -f &&
+        chmod 600 ~/.local/share/opencode/secrets/flipper-mcp
+      description: Fetching Flipper MCP key from 1Password
+      quiet: true
+    - command: >-
+        op read --account my.1password.com 'op://Private/Raycast/mcp token' -o ~/.local/share/opencode/secrets/raycast-mcp -f &&
+        chmod 600 ~/.local/share/opencode/secrets/raycast-mcp
+      description: Fetching Raycast MCP token from 1Password
+      quiet: true
     - command: bat cache --build
       description: Building bat cache for custom theme
       quiet: true
