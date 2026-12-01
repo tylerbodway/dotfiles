@@ -35,8 +35,11 @@
 
 ## Code approach
 
-- Minimal change wins. Inline today; extract an abstraction only when
-  a second real consumer exists.
+- Minimal change wins. Follow YAGNI principles. Write the smallest code
+  that does what was asked. Inline today; extract an abstraction only
+  when a second real consumer exists.
+- Do not add input validation, configuration options, or error handling
+  the prompt did not ask for.
 - No new tests for pure refactors; test external behavior only.
 - Stay inside the stated scope, repo, and branch. Don't read or pull
   unrelated branches unless I ask.
