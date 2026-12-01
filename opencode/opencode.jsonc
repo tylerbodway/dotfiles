@@ -11,6 +11,9 @@
 
     // potentially destructive or dangerous actions
     { "action": "shell", "resource": "brew *", "effect": "ask" },
+    { "action": "shell", "resource": "brew search *", "effect": "allow" },
+    { "action": "shell", "resource": "brew info *", "effect": "allow" },
+    { "action": "shell", "resource": "brew bundle check *", "effect": "allow" },
     { "action": "shell", "resource": "bunx *", "effect": "deny" },
     { "action": "shell", "resource": "chmod *", "effect": "ask" },
     { "action": "shell", "resource": "curl *", "effect": "ask" },
