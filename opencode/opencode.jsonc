@@ -150,8 +150,18 @@
       },
       "xcode": {
         "type": "local",
-        "command": ["env", "-u", "DEVELOPER_DIR", "-u", "SDKROOT", "xcodebuildmcp", "mcp"],
-        "environment": { "XCODEBUILDMCP_ENABLED_WORKFLOWS": "simulator,ui-automation" },
+        "command": [
+          "env",
+          "-u",
+          "DEVELOPER_DIR",
+          "-u",
+          "SDKROOT",
+          "xcodebuildmcp",
+          "mcp",
+        ],
+        "environment": {
+          "XCODEBUILDMCP_ENABLED_WORKFLOWS": "simulator,ui-automation",
+        },
         "disabled": true,
       },
     },
