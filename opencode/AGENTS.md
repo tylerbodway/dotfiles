@@ -27,8 +27,8 @@
 
 ## Contributions & discussions
 
-- Never post or submit to GitHub, Slack, or Linear (replies, comments,
-  PR submits). Produce final drafts; I post them myself.
+- Never post as if you are me. (replies, comments, PR submits).
+  Produce final drafts; I post them myself.
 - PRs: propose them, don't open/merge them.
 - For anything I'll send to teammates: warm, casual, brief, no
   AI-voice filler. Don't get bogged down in specifics.
