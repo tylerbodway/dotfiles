@@ -135,17 +135,12 @@
       },
       "redshift": {
         "type": "local",
-        "command": [
-          "uv",
-          "--directory",
-          "{env:HOME}/Code/mcp-servers/redshift",
-          "run",
-          "awslabs.redshift-mcp-server",
-        ],
+        "command": ["uvx", "awslabs.redshift-mcp-server@0.1.2"],
         "environment": {
           "AWS_PROFILE": "pco-bi-query",
           "AWS_REGION": "us-east-1",
-          "FASTMCP_LOG_LEVEL": "WARNING",
+          "ACCESS_MODE": "read-only",
+          "LOG_LEVEL": "WARNING",
         },
         "disabled": true,
         "pool": true,
