@@ -38,6 +38,10 @@
       glob: true
       create: true
     ~/.config/lazygit/config.yml: lazygit/config.yml
+    ~/.config/mddog/:
+      path: mddog/**
+      glob: true
+      create: true
     ~/.config/nvim/:
       path: nvim/**
       glob: true

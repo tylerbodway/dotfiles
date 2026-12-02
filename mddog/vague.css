@@ -1,0 +1,60 @@
+/* mddog theme: the vague palette */
+:root {
+  --mddog-base: github-dark;
+
+  /* The terminal chrome */
+  --mddog-bg: #141415;
+  --mddog-fg: #cdcdcd;
+  --mddog-fg-muted: #878787;
+  --mddog-fg-bright: #cdcdcd;
+  --mddog-selection-bg: #252530;
+  --mddog-bar-bg: #1c1c24;
+  --mddog-border: #333738;
+  --mddog-skeleton: #252530;
+
+  /* The page */
+  --mddog-text: #cdcdcd;
+  --mddog-text-muted: #878787;
+  --mddog-heading: #cdcdcd;
+  --mddog-link: #7e98e8;
+  --mddog-accent: #7e98e8;
+  --mddog-code-bg: #1c1c24;
+  --mddog-pre-bg: #1c1c24;
+  --mddog-alt-bg: #1c1c24;
+  --mddog-rule: #333738;
+  --mddog-mark-bg: #41362a;
+  --mddog-match-bg: #f3be7c;
+  --mddog-match-current-bg: #e0a363;
+  --mddog-match-fg: #141415;
+  --mddog-match-current-fg: #141415;
+  --mddog-hint-bg: #f3be7c;
+  --mddog-hint-bg-end: #e0a363;
+  --mddog-hint-border: #e8b589;
+  --mddog-hint-fg: #1c1c24;
+  --mddog-hint-fg-typed: #141415;
+  --mddog-text-selection: #405065;
+  --mddog-alert-note: #7e98e8;
+  --mddog-alert-tip: #7fa563;
+  --mddog-alert-important: #bb9dbd;
+  --mddog-alert-warning: #f3be7c;
+  --mddog-alert-caution: #d8647e;
+  --mddog-alert-note-bar: #486175;
+  --mddog-alert-tip-bar: #536c41;
+  --mddog-alert-important-bar: #7b677c;
+  --mddog-alert-warning-bar: #a07d51;
+  --mddog-alert-caution-bar: #8e4253;
+  --mddog-diff-add-bg: #293125;
+  --mddog-diff-del-bg: #3b242a;
+  --mddog-button-bg: #252530;
+
+  /* Code */
+  --mddog-pl-comment: #606079;
+  --mddog-pl-keyword: #bb9dbd;
+  --mddog-pl-string: #7fa563;
+  --mddog-pl-constant: #f3be7c;
+  --mddog-pl-entity: #aeaed1;
+  --mddog-pl-inserted: #99b782;
+  --mddog-pl-deleted: #e08398;
+  --mddog-pl-variable: #6e94b2;
+  --mddog-pl-tag: #b4d4cf;
+}

@@ -83,6 +83,10 @@ brew "mas"
 # Mac App Store command-line interface
 # https://github.com/mas-cli/mas
 
+brew "qu8n/tap/mddog", trusted: true
+# Read Markdown in your terminal like it's on GitHub or Obsidian
+# https://github.com/qu8n/mddog
+
 brew "mdserve"
 # Fast markdown preview server with live reload and theme support
 # https://github.com/jfernandez/mdserve
@@ -221,6 +225,10 @@ cask "notion"
 cask "nordvpn"
 # VPN client for secure internet access and private browsing
 # https://nordvpn.com/
+
+cask "openhuman"
+# Personal AI assistant with local memory and integrations
+# https://tinyhumans.ai/openhuman
 
 cask "synology-drive"
 # Sync and backup service to Synology NAS drives
