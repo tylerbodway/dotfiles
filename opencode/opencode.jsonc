@@ -120,11 +120,11 @@
         "type": "local",
         "command": [
           "chrome-devtools-mcp",
-          "--executable-path=/Applications/Chromium.app/Contents/MacOS/Chromium",
+          "--executable-path=/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
           "--headless",
           "--no-usage-statistics",
           "--no-performance-crux",
-          "--user-data-dir={env:XDG_STATE_HOME}/opencode/chromium-profile",
+          "--user-data-dir={env:XDG_STATE_HOME}/opencode/devtools-profile",
         ],
         "disabled": false,
       },
@@ -163,6 +163,18 @@
           "XCODEBUILDMCP_ENABLED_WORKFLOWS": "simulator,ui-automation",
         },
         "disabled": true,
+      },
+      "browse": {
+        "type": "local",
+        "command": [
+          "/opt/homebrew/bin/browse",
+          "mcp"
+        ],
+        "cwd": "/Users/tylerbodway",
+        "pool": true,
+        "environment": {
+          "OPENCODE_BROWSER_RUNTIME": "auto-update"
+        }
       },
     },
   },
