@@ -3,7 +3,7 @@ import { Plugin } from "@opencode/plugin/tui"
 // Owns the terminal title: the bare session subject, no "OC | " prefix.
 // Requires terminal.title: false in cli.json so the built-in title stands down.
 const MAX_TITLE = 40
-const ROUTE_POLL_INTERVAL = 500
+const ROUTE_POLL_INTERVAL = 250
 const DEFAULT_TITLE = "OpenCode"
 
 export default Plugin.define({
@@ -25,19 +25,23 @@ export default Plugin.define({
       return data.session.get(id)?.title || DEFAULT_TITLE
     }
 
-    function render() {
-      const title = resolveTitle()
+    let lastTitle = ""
+    function render(explicitTitle?: string) {
+      const title = explicitTitle ?? resolveTitle()
+      lastTitle = title
       renderer.setTerminalTitle(
         title.length > MAX_TITLE ? title.slice(0, 37) + "..." : title,
       )
     }
 
     const stops = [
-      data.on("session.created", () => render()),
+      data.on("session.created", (event) => {
+        render(event.data?.title)
+      }),
       data.on("session.renamed", (event) => {
         if (event.data.sessionID && event.data.sessionID !== currentSessionID())
           return
-        render()
+        render(event.data.title)
       }),
     ]
 
@@ -50,9 +54,10 @@ export default Plugin.define({
     let lastRouteKey = routeKey()
     const poll = setInterval(() => {
       const key = routeKey()
-      if (key === lastRouteKey) return
+      const title = resolveTitle()
+      if (key === lastRouteKey && title === lastTitle) return
       lastRouteKey = key
-      render()
+      render(title)
     }, ROUTE_POLL_INTERVAL)
 
     render()
