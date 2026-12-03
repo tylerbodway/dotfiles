@@ -1,5 +1,4 @@
 {
-  "zoom": 1.0,
   "sounds": {
     "enabled": true
   },
@@ -8,5 +7,6 @@
   "terminal_line_height": 1.2,
   "font_ligatures": true,
   "ui_font": "SF Mono",
+  "theme": "vague",
   "telemetry": false
 }
