@@ -25,7 +25,7 @@
     "title": false
   },
   "attention": {
-    "notifications": true,
-    "sound": true
+    "notifications": false,
+    "sound": false
   }
 }
