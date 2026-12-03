@@ -10,10 +10,14 @@
     { "action": "edit", "resource": "*", "effect": "ask" },
 
     // potentially destructive or dangerous actions
-    { "action": "shell", "resource": "brew *", "effect": "ask" },
-    { "action": "shell", "resource": "brew search *", "effect": "allow" },
-    { "action": "shell", "resource": "brew info *", "effect": "allow" },
-    { "action": "shell", "resource": "brew bundle check *", "effect": "allow" },
+    { "action": "shell", "resource": "brew *", "effect": "allow" },
+    { "action": "shell", "resource": "brew install *", "effect": "ask" },
+    { "action": "shell", "resource": "brew uninstall *", "effect": "ask" },
+    { "action": "shell", "resource": "brew remove *", "effect": "ask" },
+    { "action": "shell", "resource": "brew rm *", "effect": "ask" },
+    { "action": "shell", "resource": "brew reinstall *", "effect": "ask" },
+    { "action": "shell", "resource": "brew tap *", "effect": "ask" },
+    { "action": "shell", "resource": "brew untap *", "effect": "ask" },
     { "action": "shell", "resource": "bunx *", "effect": "deny" },
     { "action": "shell", "resource": "chmod *", "effect": "ask" },
     { "action": "shell", "resource": "curl *", "effect": "ask" },
