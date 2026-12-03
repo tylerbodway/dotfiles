@@ -263,5 +263,6 @@ cask "zoom"
 
 cask "font-sf-pro"
 cask "font-sf-mono"
+cask "font-sf-mono-nerd-font-ligaturized"
 cask "font-geist-mono-nerd-font"
 cask "font-paper-mono"

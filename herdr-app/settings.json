@@ -2,7 +2,7 @@
   "sounds": {
     "enabled": true
   },
-  "font": "GeistMono Nerd Font",
+  "font": "Liga SFMono Nerd Font",
   "font_size": 14,
   "terminal_line_height": 1.2,
   "font_ligatures": true,
@@ -13,5 +13,6 @@
     "main-framed": {
       "pane_gaps": "4"
     }
-  }
+  },
+  "terminal_cell_width": 1
 }
