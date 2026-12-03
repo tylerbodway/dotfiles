@@ -21,6 +21,9 @@
   "prompt": {
     "paste": "full"
   },
+  "terminal": {
+    "title": false
+  },
   "attention": {
     "notifications": true,
     "sound": true
