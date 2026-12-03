@@ -8,5 +8,10 @@
   "font_ligatures": true,
   "ui_font": "SF Mono",
   "theme": "vague",
-  "telemetry": false
+  "telemetry": false,
+  "layouts": {
+    "main-framed": {
+      "pane_gaps": "4"
+    }
+  }
 }
