@@ -67,6 +67,10 @@ brew "lazygit"
 # Simple terminal UI for git commands
 # https://github.com/jesseduffield/lazygit/
 
+brew "schpet/tap/linear", trusted: true
+# Work with Linear issues, projects and teams from the command line
+# https://github.com/schpet/linear-cli
+
 brew "lua-language-server"
 # Language Server for the Lua language
 # https://github.com/LuaLS/lua-language-server
