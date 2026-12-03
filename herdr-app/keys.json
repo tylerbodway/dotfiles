@@ -38,6 +38,8 @@
     "cmd-alt-shift-down": "pane.swap:down",
     "f2": "tab.rename",
     "shift-f2": "space.rename",
+    "cmd-r": "pane.rename",
+    "cmd-shift-r": "tab.rename",
     "cmd-/": "app.help",
     "cmd-shift-/": "app.help",
     "cmd-b": "layout.toggle:sidebar",
