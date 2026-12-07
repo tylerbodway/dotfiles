@@ -8,7 +8,8 @@
 //     the worktree, so a created worktree always has its gems, node packages,
 //     and keys.
 //   - remove: stops the worktree's `box worktree server`, if one is running,
-//     before removing it. Branches are kept; they may hold unpushed work.
+//     before removing it, then prunes its direnv allow entry. Branches are
+//     kept; they may hold unpushed work.
 //
 // Loaded only for ~/Code via ~/Code/.opencode/plugins (see install.conf.yaml).
 import { execFile } from "node:child_process";
@@ -133,6 +134,7 @@ export default Plugin.define({
         async remove({ directory, force }, { signal }) {
           await stopServers(directory);
           await removeWorktree(directory, force, signal);
+          await run("direnv", ["prune"], { signal }).catch(() => {});
         },
 
         async list(sourceDirectory, { signal }) {
