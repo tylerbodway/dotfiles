@@ -1,0 +1,300 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() {
+  cat <<EOF
+Usage: git sweep [options] [target-branch]
+
+Tidy up and remove local branches and worktrees that have been merged into the
+target branch (defaults to origin's default branch, e.g. main/master).
+
+Options:
+  -n, --dry-run  Show what would be removed without deleting anything
+  -f, --force    Force remove worktrees with uncommitted changes and force delete branches
+  -h, --help     Show this help message
+EOF
+}
+
+dry_run=0
+force=0
+target_arg=""
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    -n|--dry-run)
+      dry_run=1
+      shift
+      ;;
+    -f|--force)
+      force=1
+      shift
+      ;;
+    -h|--help)
+      usage
+      exit 0
+      ;;
+    -*)
+      echo "Unknown option: $1" >&2
+      usage >&2
+      exit 1
+      ;;
+    *)
+      if [[ -z "$target_arg" ]]; then
+        target_arg="$1"
+        shift
+      else
+        echo "Unexpected argument: $1" >&2
+        usage >&2
+        exit 1
+      fi
+      ;;
+  esac
+done
+
+if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  echo "Error: Not a git repository" >&2
+  exit 1
+fi
+
+if git remote | grep -q '^origin$'; then
+  git fetch --prune --quiet origin 2>/dev/null || true
+  if ! git rev-parse --verify --quiet refs/remotes/origin/HEAD >/dev/null 2>&1; then
+    git remote set-head origin --auto >/dev/null 2>&1 || true
+  fi
+fi
+
+if [[ -n "$target_arg" ]]; then
+  if git rev-parse --verify --quiet "$target_arg" >/dev/null 2>&1; then
+    target="$target_arg"
+    target_name="${target_arg#origin/}"
+  elif git rev-parse --verify --quiet "origin/$target_arg" >/dev/null 2>&1; then
+    target="origin/$target_arg"
+    target_name="$target_arg"
+  else
+    echo "Error: Target branch '$target_arg' not found." >&2
+    exit 1
+  fi
+else
+  if git rev-parse --verify --quiet refs/remotes/origin/HEAD >/dev/null 2>&1; then
+    target=$(git rev-parse --abbrev-ref refs/remotes/origin/HEAD)
+    target_name="${target#origin/}"
+  elif git rev-parse --verify --quiet refs/remotes/origin/main >/dev/null 2>&1; then
+    target="origin/main"
+    target_name="main"
+  elif git rev-parse --verify --quiet refs/remotes/origin/master >/dev/null 2>&1; then
+    target="origin/master"
+    target_name="master"
+  elif git rev-parse --verify --quiet refs/heads/main >/dev/null 2>&1; then
+    target="main"
+    target_name="main"
+  elif git rev-parse --verify --quiet refs/heads/master >/dev/null 2>&1; then
+    target="master"
+    target_name="master"
+  else
+    target_name=$(git config init.defaultBranch || echo "main")
+    target="$target_name"
+  fi
+fi
+
+if ! git rev-parse --verify --quiet "$target" >/dev/null 2>&1; then
+  echo "Error: Target branch '$target' does not exist." >&2
+  exit 1
+fi
+
+stop_pco_box_servers() {
+  local wt_dir="$1"
+  local ports_file="$HOME/pco-box/worktree_ports.json"
+  if [[ -f "$ports_file" ]] && command -v python3 >/dev/null 2>&1; then
+    python3 -c '
+import json, os, sys, signal
+
+wt_dir = os.path.realpath(sys.argv[1])
+ports_file = os.path.expanduser("~/pco-box/worktree_ports.json")
+code_dir = os.path.expanduser("~/Code")
+
+try:
+    with open(ports_file, "r") as f:
+        servers = json.load(f)
+    for server in servers.values():
+        path = server.get("path")
+        pid = server.get("pid")
+        if path and pid:
+            resolved = os.path.realpath(os.path.join(code_dir, path))
+            if resolved == wt_dir:
+                try:
+                    os.kill(pid, signal.SIGTERM)
+                except OSError:
+                    pass
+except Exception:
+    pass
+' "$wt_dir" 2>/dev/null || true
+  fi
+}
+
+main_worktree=""
+declare -A branch_to_worktree
+
+current_wt=""
+current_branch=""
+is_first=1
+
+while IFS= read -r line || [[ -n "$line" ]]; do
+  if [[ "$line" =~ ^worktree\ (.*)$ ]]; then
+    current_wt="${BASH_REMATCH[1]}"
+    current_branch=""
+    if [[ $is_first -eq 1 ]]; then
+      main_worktree="$current_wt"
+      is_first=0
+    fi
+  elif [[ "$line" =~ ^branch\ refs/heads/(.*)$ ]]; then
+    current_branch="${BASH_REMATCH[1]}"
+  elif [[ -z "$line" ]]; then
+    if [[ -n "$current_wt" && -n "$current_branch" && "$current_wt" != "$main_worktree" ]]; then
+      branch_to_worktree["$current_branch"]="$current_wt"
+    fi
+    current_wt=""
+    current_branch=""
+  fi
+done < <(git worktree list --porcelain)
+
+if [[ -n "$current_wt" && -n "$current_branch" && "$current_wt" != "$main_worktree" ]]; then
+  branch_to_worktree["$current_branch"]="$current_wt"
+fi
+
+current_head=$(git -C "$main_worktree" symbolic-ref --short -q HEAD 2>/dev/null || true)
+current_dir=$(pwd -P)
+target_tree=$(git rev-parse "${target}^{tree}" 2>/dev/null || true)
+
+declare -a sweep_branches=()
+declare -A sweep_worktree=()
+declare -A sweep_reason=()
+
+while IFS= read -r branch; do
+  [[ -z "$branch" ]] && continue
+  [[ "$branch" == "$target_name" ]] && continue
+  [[ "$branch" == "main" || "$branch" == "master" || "$branch" == "develop" || "$branch" == "trunk" ]] && continue
+
+  if [[ "$branch" == "$current_head" ]]; then
+    continue
+  fi
+
+  upstream=$(git rev-parse --abbrev-ref "$branch@{upstream}" 2>/dev/null || true)
+  if [[ -n "$upstream" ]]; then
+    unpushed=$(git rev-list --count "$upstream..$branch" 2>/dev/null || echo 0)
+    if [[ "$unpushed" -gt 0 ]]; then
+      continue
+    fi
+  fi
+
+  is_merged=0
+  reason=""
+
+  if git merge-base --is-ancestor "$branch" "$target" 2>/dev/null; then
+    is_merged=1
+    reason="merged (ancestor)"
+  else
+    cherry_out=$(git cherry "$target" "$branch" 2>/dev/null || true)
+    if [[ -n "$cherry_out" ]] && ! echo "$cherry_out" | grep -q '^+'; then
+      is_merged=1
+      reason="merged (rebase)"
+    elif [[ -n "$target_tree" ]]; then
+      merge_tree=$(git merge-tree --write-tree "$target" "$branch" 2>/dev/null || true)
+      if [[ -n "$merge_tree" && "$merge_tree" == "$target_tree" ]]; then
+        is_merged=1
+        reason="merged (squash)"
+      fi
+    fi
+  fi
+
+  if [[ $is_merged -eq 0 ]] && command -v gh >/dev/null 2>&1; then
+    pr_json=$(gh pr list --head "$branch" --state merged --json number,headRefOid -q '.[0]' 2>/dev/null || true)
+    if [[ -n "$pr_json" ]]; then
+      pr_num=$(echo "$pr_json" | jq -r '.number' 2>/dev/null || true)
+      pr_oid=$(echo "$pr_json" | jq -r '.headRefOid' 2>/dev/null || true)
+      if [[ -n "$pr_oid" ]]; then
+        new_commits=$(git rev-list --count "$pr_oid..$branch" 2>/dev/null || echo 1)
+        if [[ "$new_commits" -eq 0 ]]; then
+          is_merged=1
+          reason="merged (PR #${pr_num})"
+        fi
+      fi
+    fi
+  fi
+
+  if [[ $is_merged -eq 1 ]]; then
+    wt="${branch_to_worktree[$branch]:-}"
+    if [[ -n "$wt" ]]; then
+      if [[ -d "$wt" ]]; then
+        real_wt=$(cd "$wt" && pwd -P)
+        if [[ "$current_dir" == "$real_wt"* ]]; then
+          echo "Note: Skipping '$branch' (cannot remove the worktree you are currently in: $wt)"
+          continue
+        fi
+
+        wt_status=$(git -C "$wt" status --porcelain 2>/dev/null || true)
+        if [[ -n "$wt_status" && $force -eq 0 ]]; then
+          echo "Note: Skipping '$branch' (worktree at '$wt' has uncommitted changes; use -f/--force to override)"
+          continue
+        fi
+      fi
+      sweep_worktree["$branch"]="$wt"
+    fi
+
+    sweep_branches+=("$branch")
+    sweep_reason["$branch"]="$reason"
+  fi
+done < <(git for-each-ref --format='%(refname:short)' refs/heads/)
+
+if [[ ${#sweep_branches[@]} -eq 0 ]]; then
+  echo "Target: $target"
+  echo "Everything is clean. No merged branches or worktrees to sweep."
+  exit 0
+fi
+
+wt_count=0
+for branch in "${sweep_branches[@]}"; do
+  if [[ -n "${sweep_worktree[$branch]:-}" ]]; then
+    ((wt_count++)) || true
+  fi
+done
+branch_count=${#sweep_branches[@]}
+
+if [[ $dry_run -eq 1 ]]; then
+  echo "Target: $target"
+  echo "Branches and worktrees that would be swept:"
+  for branch in "${sweep_branches[@]}"; do
+    wt="${sweep_worktree[$branch]:-}"
+    reason="${sweep_reason[$branch]}"
+    if [[ -n "$wt" ]]; then
+      echo "  - $branch (worktree: $wt) [$reason]"
+    else
+      echo "  - $branch [$reason]"
+    fi
+  done
+  echo
+  echo "Would remove $wt_count worktree(s) and $branch_count branch(es). (dry run)"
+  exit 0
+fi
+
+echo "Sweeping merged branches and worktrees against $target..."
+
+for branch in "${sweep_branches[@]}"; do
+  wt="${sweep_worktree[$branch]:-}"
+  if [[ -n "$wt" ]]; then
+    if [[ -d "$wt" ]]; then
+      echo "  Removing worktree $wt (branch: $branch)..."
+      stop_pco_box_servers "$wt"
+      if [[ $force -eq 1 ]]; then
+        git worktree remove --force "$wt"
+      else
+        git worktree remove "$wt"
+      fi
+    fi
+    git worktree prune
+  fi
+  git branch -D "$branch" >/dev/null 2>&1
+  echo "  Deleted branch $branch"
+done
+
+echo
+echo "Done! Removed $wt_count worktree(s) and $branch_count branch(es)."
