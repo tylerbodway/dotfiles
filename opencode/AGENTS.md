@@ -54,3 +54,16 @@
 - Screenshots and visual verification artifacts go in `~/Downloads`.
 - Planning/research requests are discussion only: analyze, present
   options and tradeoffs, never implement or open artifacts unprompted.
+
+## Tools & shell
+
+- Run test/CI commands bare, without tail/head/grep filters. The
+  harness saves long output to a file; read that file instead of
+  rerunning.
+- Write scripts longer than one line to a file in the harness's temp
+  directory and run it, instead of inlining `python -c`, `node -e`, or
+  `bash -c`.
+- To wait on a long command, run it in the background and wait for the
+  completion notice, rather than `sleep`.
+- Explore with the read/grep/glob tools, not cat/sed -n/ls. Read a
+  whole file once instead of in slices.
