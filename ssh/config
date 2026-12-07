@@ -12,3 +12,6 @@ Host hermes
 Host openbot
   User tyler
 
+Host aihero
+  User tyler
+  LocalForward 5173 localhost:5173
