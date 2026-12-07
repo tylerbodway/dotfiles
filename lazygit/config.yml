@@ -68,3 +68,15 @@ git:
   diffRenderers:
     - command: difft --color=always
       type: extDiff
+customCommands:
+  - key: 'S'
+    context: 'localBranches, worktrees'
+    command: 'git sweep'
+    description: 'Sweep merged branches and worktrees'
+    loadingText: 'Sweeping merged branches and worktrees...'
+    output: popup
+    outputTitle: 'Git Sweep'
+    prompts:
+      - type: 'confirm'
+        title: 'Git Sweep'
+        body: 'Sweep merged branches and worktrees?'
