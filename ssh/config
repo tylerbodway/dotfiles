@@ -9,3 +9,6 @@ Host pve
 Host hermes
   User tyler
 
+Host openbot
+  User tyler
+
