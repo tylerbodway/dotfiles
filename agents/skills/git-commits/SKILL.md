@@ -70,9 +70,9 @@ If a worktree is requested, use the format `<repo>/<branch-slug>`.
 
 ## Workflow
 
-1. **Survey the changes.** Run `git status` and `git diff` (plus
-   `git diff --staged` if anything is already staged). Read what actually
-   changed, not just the file names.
+1. **Survey the changes.** Run `git ctx` first: branch and upstream,
+   status, unstaged and staged diffstats, and recent log in one call.
+   Then read the diffs that matter, not just the file names.
 2. **Plan the commits.** Group hunks by the principles above and order them
    in review order. Unrelated changes (a stray fix, a formatting pass) get
    their own commit or get left out. Default to more granular splits:

@@ -11,6 +11,7 @@
   stashdiff = stash show -p
   irb = rebase -i
   wt = worktree
+  ctx = "!f() { git status -sb; echo '-- unstaged'; git diff --stat; echo '-- staged'; git diff --cached --stat; echo '-- log'; git log --oneline -8; }; f"
 [blame]
   ignoreRevsFile = .git-blame-ignore-revs
 [brach]
