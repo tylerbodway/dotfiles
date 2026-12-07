@@ -48,9 +48,11 @@
     ~/.config/opencode/:
       path: opencode/**
       glob: true
-      exclude: [opencode/opencode.company.jsonc, opencode/plugins/box-worktrees.ts]
+      exclude:
+        [opencode/opencode.company.jsonc, opencode/plugins/box-worktrees.ts, opencode/plugins/devbox.ts]
     ~/Code/.opencode/opencode.jsonc: opencode/opencode.company.jsonc
     ~/Code/.opencode/plugins/box-worktrees.ts: opencode/plugins/box-worktrees.ts
+    ~/Code/.opencode/plugins/devbox.ts: opencode/plugins/devbox.ts
     ~/pco-box/.opencode/opencode.jsonc: opencode/opencode.company.jsonc
     ~/.agents/skills/:
       path: agents/skills/**
