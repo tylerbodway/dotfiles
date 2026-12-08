@@ -22,6 +22,7 @@ Based on the input provided, determine which type of review to perform:
 4. **PR URL or number** (contains "github.com" or "pull" or looks like a PR number): Review the pull request
    - Run: `gh pr view $ARGUMENTS` to get PR context
    - Run: `gh pr diff $ARGUMENTS` to get the diff
+   - Get head commit SHA: `gh pr view $ARGUMENTS --json headRefOid -q .headRefOid`
 
 Use best judgement when processing input.
 
@@ -32,7 +33,11 @@ Use best judgement when processing input.
 **Diffs alone are not enough.** After getting the diff, read the entire file(s) being modified to understand the full context. Code that looks wrong in isolation may be correct given surrounding logic—and vice versa.
 
 - Use the diff to identify which files changed
-- Read the full file to understand existing patterns, control flow, and error handling
+- Read the full file to understand existing patterns, control flow, and error handling:
+  - Local changes or commits: use read tool or `git show $COMMIT:$PATH`
+  - PRs: read files via `gh` without checking out branches:
+    `gh api repos/{owner}/{repo}/contents/<path>?ref=<headRefOid> -H "Accept: application/vnd.github.raw"`
+    (replace `{owner}/{repo}` with target repo if reviewing an external PR)
 - When changes touch inputs, auth, storage, networking, rendering, or secrets, trace the trust boundary instead of reviewing the code in isolation
 - Check for existing style guide or conventions files (CONVENTIONS.md, AGENTS.md, .editorconfig, etc.)
 
@@ -93,6 +98,16 @@ Use these to inform your review:
 - **Explore agent** - Find how existing code handles similar problems. Check patterns, conventions, and prior art before claiming something doesn't fit.
 
 If you're uncertain about something and can't verify it with these tools, say "I'm not sure about X" rather than flagging it as a definite issue.
+
+---
+
+## Workspace Preservation
+
+Keep the user's git workspace intact throughout the review:
+
+- Read PR code via `gh` CLI rather than checking out branches.
+- If a temporary branch was checked out or created, restore the starting branch (`git switch <starting-branch>`) and delete the temporary branch (`git branch -D <temp-branch>`) before presenting the review.
+- **Completion criterion**: Repository is on its original branch (`git branch --show-current`), no temporary review branches exist, and working tree state is clean.
 
 ---
 
