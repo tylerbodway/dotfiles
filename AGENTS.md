@@ -91,6 +91,11 @@ class PluginName(dotbot.Plugin):
         return success
 ```
 
+### OpenCode MCP Servers
+
+New servers in `opencode/*.jsonc` start with `disabled: true`. Flip to
+`false` only once a server has proven frequent use.
+
 ## Brewfile entries
 
 Each line: package, then a comment with a description and URL from `brew info <package>`.
