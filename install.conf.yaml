@@ -63,6 +63,10 @@
     ~/.config/process-compose/:
       path: process-compose/**
       glob: true
+    ~/.config/rex/:
+      path: rex/**
+      glob: true
+      create: true
     ~/.config/zellij/:
       path: zellij/**
       glob: true
