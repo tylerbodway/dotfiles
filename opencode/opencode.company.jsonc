@@ -111,6 +111,8 @@
     { "action": "shell", "resource": "pco console *", "effect": "deny" },
     { "action": "shell", "resource": "pco dbconnect *", "effect": "deny" },
     { "action": "shell", "resource": "pco ssm *", "effect": "deny" },
+    { "action": "protonova_*", "resource": "*", "effect": "allow" },
+    { "action": "protonova-actions_*", "resource": "*", "effect": "ask" },
     { "action": "skill", "resource": "ruthless-pr-edit", "effect": "deny" },
   ],
   "mcp": {
@@ -142,6 +144,16 @@
         "url": "https://mcp.notion.com/mcp",
         "disabled": true,
         "pool": true,
+      },
+      "protonova": {
+        "type": "local",
+        "command": ["pco", "protonova", "mcp", "--tools", "read"],
+        "disabled": true,
+      },
+      "protonova-actions": {
+        "type": "local",
+        "command": ["pco", "protonova", "mcp", "--tools", "actions"],
+        "disabled": true,
       },
       "redshift": {
         "type": "local",
