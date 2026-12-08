@@ -1,0 +1,19 @@
+{
+  "place": "none",
+  "title": "New Space",
+  "overlay": {
+    "kind": "popup",
+    "at": "top",
+    "offset": 40,
+    "width": 580,
+    "height": 420
+  },
+  "palette": [
+    {
+      "title": "New space…",
+      "command": "mod.open",
+      "args": { "name": "space-picker" },
+      "words": "space new folder directory create picker"
+    }
+  ]
+}
