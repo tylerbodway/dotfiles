@@ -53,6 +53,8 @@
           opencode/opencode.company.jsonc,
           opencode/plugins/rex,
           opencode/plugins/rex/*,
+          opencode/plugins/plain-title,
+          opencode/plugins/plain-title/*,
           opencode/plugins/box-worktrees.ts,
           opencode/plugins/devbox.ts,
         ]

@@ -96,12 +96,10 @@
     "build": { "color": "#f3be7c" },
     "plan": { "color": "#bb9dbd" },
   },
-  // rex is a directory plugin, and OpenCode drops directory plugins whose
-  // entrypoint resolves outside the plugin directory — which dotbot's symlink
-  // into ~/.config/opencode/plugins causes. Point at the real dotfiles path.
   "plugins": [
     "@plannotator/opencode@latest",
-    "/Users/tylerbodway/.dotfiles/opencode/plugins/rex",
+    "~/.dotfiles/opencode/plugins/rex",
+    "~/.dotfiles/opencode/plugins/plain-title",
   ],
   "formatter": {
     "herb": {
