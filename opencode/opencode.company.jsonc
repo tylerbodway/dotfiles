@@ -121,6 +121,16 @@
         "disabled": true,
         "pool": true,
       },
+      "flipper": {
+        "type": "remote",
+        "url": "https://www.flippercloud.io/mcp",
+        "oauth": false,
+        "headers": {
+          "Authorization": "Bearer {file:~/.local/share/opencode/secrets/flipper-mcp}",
+        },
+        "disabled": true,
+        "pool": true,
+      },
       "linear": {
         "type": "remote",
         "url": "https://mcp.linear.app/mcp",

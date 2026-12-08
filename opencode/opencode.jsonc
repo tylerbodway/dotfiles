@@ -136,16 +136,6 @@
         ],
         "disabled": false,
       },
-      "flipper": {
-        "type": "remote",
-        "url": "https://www.flippercloud.io/mcp",
-        "oauth": false,
-        "headers": {
-          "Authorization": "Bearer {file:~/.local/share/opencode/secrets/flipper-mcp}",
-        },
-        "disabled": true,
-        "pool": true,
-      },
       "raycast": {
         "type": "remote",
         "url": "http://127.0.0.1:8267/mcp",
@@ -174,15 +164,12 @@
       },
       "browse": {
         "type": "local",
-        "command": [
-          "/opt/homebrew/bin/browse",
-          "mcp"
-        ],
+        "command": ["/opt/homebrew/bin/browse", "mcp"],
         "cwd": "/Users/tylerbodway",
         "pool": true,
         "environment": {
-          "OPENCODE_BROWSER_RUNTIME": "auto-update"
-        }
+          "OPENCODE_BROWSER_RUNTIME": "auto-update",
+        },
       },
     },
   },
