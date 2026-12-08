@@ -12,10 +12,10 @@
 // it cannot tell which pane a session belongs to on its own; without
 // REX_BLOCK the hook prints nothing and injection is skipped.
 //
-// Loaded via the plugins array in opencode.jsonc with this directory's real
-// path: OpenCode drops directory plugins whose entrypoint resolves outside
-// the plugin directory, which is what happens when dotbot links this
-// directory into ~/.config/opencode/plugins through a symlink.
+// OpenCode drops directory plugins whose entrypoint resolves outside the
+// plugin directory, so this directory can't be symlinked into
+// ~/.config/opencode/plugins like the single-file plugins; install copies it
+// there instead and discovery loads it.
 import { execFile } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";

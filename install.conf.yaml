@@ -103,6 +103,15 @@
     - agents/skills/external.yml
 
 - shell:
+    # OpenCode drops directory plugins whose entrypoint resolves outside the
+    # plugin directory, so these can't be symlinked like the single-file
+    # plugins. They load from discovery at the standard location instead.
+    - command: >-
+        rm -rf ~/.config/opencode/plugins/rex ~/.config/opencode/plugins/plain-title &&
+        cp -R ~/.dotfiles/opencode/plugins/rex ~/.dotfiles/opencode/plugins/plain-title
+        ~/.config/opencode/plugins/
+      description: Copying directory plugins into the OpenCode plugins dir
+      quiet: true
     - command: >-
         mkdir -p ~/.local/share/opencode/secrets &&
         op read --account planningcenter.1password.com 'op://Employee/Flipper Cloud/api keys/mcp' -o ~/.local/share/opencode/secrets/flipper-mcp -f &&
