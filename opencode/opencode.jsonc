@@ -106,8 +106,6 @@
     "build": { "color": "#f3be7c" },
     "plan": { "color": "#bb9dbd" },
   },
-  // rex and plain-title aren't listed here: install copies them into
-  // ~/.config/opencode/plugins (see install.conf.yaml) and discovery loads them.
   "plugins": ["@plannotator/opencode@latest"],
   "formatter": {
     "herb": {
