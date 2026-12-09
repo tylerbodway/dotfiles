@@ -198,10 +198,6 @@ cask "ghostty"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 # https://ghostty.org
 
-cask "herdr-app"
-# Desktop app for terminals and coding agents
-# https://herdr.dev/
-
 cask "linear"
 # App to manage software development and track bugs
 # https://linear.app/
