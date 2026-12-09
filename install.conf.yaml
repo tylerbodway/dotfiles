@@ -42,9 +42,6 @@
       path: rex/**
       glob: true
       create: true
-    ~/.config/zellij/:
-      path: zellij/**
-      glob: true
     ~/.config/zsh/:
       path: zsh/**
       glob: true

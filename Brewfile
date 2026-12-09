@@ -139,10 +139,6 @@ brew "yq"
 # Process YAML, JSON, XML, CSV and properties documents from the CLI
 # https://github.com/mikefarah/yq
 
-brew "zellij"
-# Pluggable terminal workspace, with terminal multiplexer
-# https://zellij.dev
-
 brew "zsh"
 # UNIX shell (command interpreter)
 # https://www.zsh.org/

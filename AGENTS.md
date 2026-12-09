@@ -40,7 +40,6 @@ It configures applications, command-line tools, and development environment sett
 ├── git/                 # Git configuration
 ├── ghostty/             # Ghostty terminal config
 ├── opencode/            # OpenCode AI agent config
-├── zellij/              # Zellij terminal multiplexer
 └── [other app configs]
 ```
 
